@@ -25,6 +25,7 @@ The upstream team id is removed from `project.yml`: bundle ids belong to the tea
 ## Result on the author's drive (macOS 27.2, Apple silicon, Xcode 27.2 / DriverKit SDK 27.2)
 - Drive: 2 TB NVMe SSD in a JMS583 enclosure, USB `152d:0562`; macOS mounts it over UAS.
 - `usbsmart <disk> --nvme` while the volume was mounted: critical warning 0, 42 C, available spare 100 % (threshold 1 %), used 0 %, 23,455,528 data units written (about 12.0 TB), 8941 power-on hours, 93 unsafe shutdowns, 0 media errors. The same drive read with libusb (volume unmounted, Bulk-Only) a week earlier gave consistent numbers (11.6 TB, 8748 h).
+- Re-test of the published release zip (`v0.5.1-jms583.1`, with the renamed bundle ids; SHA-256 checked after download, signed ad hoc with `scripts/sign-jms583.sh`, SIP off, 2026-12-02): activated, attached after re-plugging, `usbsmart <disk> --nvme` read the SMART log with the volume mounted (41 C, spare 100 %, used 0 %, 0 media errors; unsafe shutdowns unchanged at 93 because the volume was unmounted properly).
 - So the vendor `0xA1` CDBs **do pass `UserSendCDB` on the UAS path** of this bridge, and no USB transport entitlement is needed (the driver sits above Apple's mass-storage driver, as upstream describes).
 - Not tested: other JMS583 firmware or `152d:a583`, other macOS versions, ASMedia / Realtek NVMe bridges (they use other framings), the developer-signed path (profiles), long-term use, behaviour under heavy I/O (the volume was idle during the read).
 
