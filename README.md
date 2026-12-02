@@ -1,3 +1,5 @@
+> **Fork note (JMicron JMS583 NVMe):** this fork adds NVMe SMART for the JMS583 USB-NVMe bridge, read while the disk stays mounted. See [jms583/README.md](jms583/README.md). The text below is upstream's, unchanged.
+
 # usbsmart
 
 SMART data for SATA drives in USB docks on Apple silicon Macs, with no kernel extension and no

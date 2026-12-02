@@ -13,9 +13,9 @@ final class DrivesModel: ObservableObject {
     @Published private(set) var history = ScanHistory()
     @Published private(set) var historyError: String?
     private let historyURL = URL.applicationSupportDirectory
-        .appendingPathComponent("com.joemattiello.USBSmart", isDirectory: true)
+        .appendingPathComponent("io.github.1404423.usbsmart-jms583", isDirectory: true)
         .appendingPathComponent("history-v1.json")
-    private let reader = DispatchQueue(label: "com.joemattiello.USBSmart.reader", qos: .userInitiated)
+    private let reader = DispatchQueue(label: "io.github.1404423.usbsmart-jms583.reader", qos: .userInitiated)
     private var session: DASession?
     private var pending: DispatchWorkItem?
     private var refreshAgain = false

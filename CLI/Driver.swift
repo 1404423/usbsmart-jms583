@@ -17,6 +17,7 @@ enum SmartCommand: UInt32 {
     case returnStatus = 3
     case readLog = 4
     case selfTest = 5
+    case nvmeSmartLog = 6      // JMicron JMS583 only (fork patch, 2026-12-02)
 }
 
 /// USBSmartReply, decoded.
@@ -77,7 +78,7 @@ enum DriverError: Error, CustomStringConvertible {
         case .notAttached(let name, let stack):
             return """
                 \(name): the USBSmart driver is not attached to this disk (\(stack)).
-                Activate it in /Applications/USBSmart.app, then unplug and replug the dock. \
+                Activate it in /Applications/USBSmartJMS583.app, then unplug and replug the dock. \
                 Only bridges listed in the driver's Info.plist are matched.
                 """
         case .openFailed(let code):

@@ -5,7 +5,8 @@ options:
     macOS: "14.0"
 settings:
   base:
-    DEVELOPMENT_TEAM: S32Z3HMYVQ
+    # No team here: pass DEVELOPMENT_TEAM=<your team id> to xcodebuild (the upstream team S32Z3HMYVQ cannot sign this fork's bundle ids).
+    DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "0.5.1"
     CURRENT_PROJECT_VERSION: "10"
@@ -21,14 +22,14 @@ targets:
       - Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.joemattiello.USBSmart
-        PRODUCT_NAME: USBSmart
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.1404423.usbsmart-jms583
+        PRODUCT_NAME: USBSmartJMS583
         # Not the default (USBSmart): on a case-insensitive disk that is the same file as the
         # embedded `usbsmart` command, and one would overwrite the other.
         EXECUTABLE_NAME: USBSmartApp
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Joseph Mattiello"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Joseph Mattiello (USBSmart); JMS583 NVMe fork changes MIT"
         CODE_SIGN_ENTITLEMENTS: Host/USBSmartHost.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         SWIFT_VERSION: "5.0"
@@ -54,7 +55,7 @@ targets:
       - Shared/SelfTest.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.joemattiello.USBSmart.cli
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.1404423.usbsmart-jms583.cli
         PRODUCT_NAME: usbsmart
         ENABLE_HARDENED_RUNTIME: YES
         SWIFT_VERSION: "5.0"
@@ -70,7 +71,7 @@ targets:
         CURRENT_PROJECT_VERSION: "8"
         SDKROOT: driverkit
         DRIVERKIT_DEPLOYMENT_TARGET: "23.0"
-        PRODUCT_BUNDLE_IDENTIFIER: com.joemattiello.USBSmart.driver
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.1404423.usbsmart-jms583.driver
         PRODUCT_NAME: $(PRODUCT_BUNDLE_IDENTIFIER)
         INFOPLIST_FILE: Driver/Info.plist
         CODE_SIGN_ENTITLEMENTS: Driver/USBSmartDriver.entitlements

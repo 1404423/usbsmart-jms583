@@ -29,6 +29,7 @@ public:
 
     // Runs one USBSmartCommand and fills the reply. Called by USBSmartUserClient.
     kern_return_t RunCommand(uint32_t command, uint32_t argument, USBSmartReply * reply) LOCALONLY;
+    kern_return_t RunNVMeSmartLog(USBSmartReply * reply) LOCALONLY;
 
 protected:
     virtual kern_return_t UserDetermineDeviceCharacteristics(bool * result) override;

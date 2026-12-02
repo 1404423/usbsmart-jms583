@@ -25,6 +25,8 @@ enum USBSmartCommand : uint32_t
     kUSBSmartReadLog        = 4,    // SMART READ LOG (B0h / D5h), argument = log address, 1 sector
     kUSBSmartSelfTest       = 5,    // SMART EXECUTE OFF-LINE IMMEDIATE (B0h / D4h), no data,
                                     // argument = USBSmartSelfTest
+    kUSBSmartNVMeSmartLog   = 6,    // JMicron JMS583 only: NVMe Get Log Page, LID 2 (SMART / Health), 512 bytes
+                                    // in reply->data (JMicron 0xA1 framing, three transfers). Read only.
 };
 
 // The only subcommands kUSBSmartSelfTest accepts: the off-line (background) tests and abort.

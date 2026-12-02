@@ -14,7 +14,7 @@ import SwiftUI
 import SystemExtensions
 
 let driveMonitorWindowID = "drive-monitor"
-let driverIdentifier = "com.joemattiello.USBSmart.driver"
+let driverIdentifier = "io.github.1404423.usbsmart-jms583.driver"
 
 final class ExtensionModel: NSObject, ObservableObject, OSSystemExtensionRequestDelegate {
     @Published var status = "Idle."

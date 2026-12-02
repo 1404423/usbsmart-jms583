@@ -351,7 +351,7 @@ func startSelfTest(_ disk: SmartDisk, _ kind: SelfTestKind, debug: Bool) -> Int3
         guard reply.succeeded else {
             fail("\(disk.bsdName): the self-test command was not accepted: \(reply.failure)\n"
                  + "The bridge may not pass this command, or the installed driver is older than 0.5.0 "
-                 + "(update and reactivate it in /Applications/USBSmart.app).")
+                 + "(update and reactivate it in /Applications/USBSmartJMS583.app).")
         }
         switch kind {
         case .abort:
@@ -367,7 +367,7 @@ func startSelfTest(_ disk: SmartDisk, _ kind: SelfTestKind, debug: Bool) -> Int3
     } catch let error as DriverError {
         if case .callFailed = error {
             fail("\(disk.bsdName): \(error)\nThe installed driver is older than 0.5.0 and has no self-test command. "
-                 + "Update and reactivate it in /Applications/USBSmart.app.")
+                 + "Update and reactivate it in /Applications/USBSmartJMS583.app.")
         }
         fail("\(error)")
     } catch {
@@ -417,6 +417,7 @@ let wantJSON = takeFlag("--json")
 let wantMetrics = takeFlag("--metrics")
 let selfTestName = takeValue("--selftest")
 let wantSelfTestStatus = takeFlag("--selftest-status")
+let wantNVMe = takeFlag("--nvme")      // fork patch: NVMe SMART through a JMicron JMS583 bridge
 
 if let unknown = arguments.first(where: { $0.hasPrefix("-") }) {
     fail("Unknown option \(unknown).\n\n" + usage, status: 2)
@@ -453,6 +454,7 @@ if let decodeDirectory {
 } else if let name = arguments.first {
     do {
         let disk = try SmartDisk.find(name)
+        if wantNVMe { exit(runNVMeSmart(disk)) }
         if let selfTestName {
             guard let kind = SelfTestKind(name: selfTestName) else {
                 fail("--selftest takes short, long, conveyance or abort.\n\n" + usage, status: 2)
@@ -469,7 +471,7 @@ if let decodeDirectory {
     let disks = SmartDisk.all()
     if disks.isEmpty {
         print("The USBSmart driver is not attached to any disk.")
-        print("Activate it in /Applications/USBSmart.app, then unplug and replug the dock.")
+        print("Activate it in /Applications/USBSmartJMS583.app, then unplug and replug the dock.")
         exit(1)
     }
     for disk in disks {
